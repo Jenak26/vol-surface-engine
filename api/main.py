@@ -42,14 +42,15 @@ from fastapi.responses import HTMLResponse
 
 # ── Meta ─────────────────────────────────────────────────────────────────────
 
-@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+# HEAD too: uptime monitors probe with HEAD, which a GET-only route answers with 405.
+@app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse, include_in_schema=False)
 def read_root():
     """Return the premium quantitative pricing dashboard homepage."""
     with open("api/templates/index.html", "r", encoding="utf-8") as f:
         return f.read()
 
 
-@app.get("/health", tags=["Meta"])
+@app.api_route("/health", methods=["GET", "HEAD"], tags=["Meta"])
 def health():
     """Liveness probe."""
     return {"status": "ok", "version": app.version}
