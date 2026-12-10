@@ -23,6 +23,9 @@ ENV/
 future.md
 volatility_surfaces.png
 heston_calibration_fit.png
-.claude/
 docs/superpowers/
 
+# AI assistant files (kept local)
+.claude/
+CLAUDE.md
+AGENTS.md
