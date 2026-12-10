@@ -135,7 +135,7 @@ def heston_vega(S: float, K: float, T: float, r: float,
                 dv: float = 1e-4) -> float:
     """
     Heston vega: sensitivity to initial variance v0, via central bump.
-    Note: this is ∂C/∂v0, not ∂C/∂σ_imp — divide by 2√v0 for the latter.
+    Note: this is ∂C/∂v0, not ∂C/∂σ_imp, divide by 2√v0 for the latter.
     """
     p_up = heston_price(S, K, T, r, kappa, theta, sigma_v, rho, v0 + dv, option_type)
     p_dn = heston_price(S, K, T, r, kappa, theta, sigma_v, rho, v0 - dv, option_type)

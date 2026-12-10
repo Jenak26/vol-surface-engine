@@ -34,7 +34,7 @@ class TestImpliedVol:
             assert abs(iv - true_sigma) < 1e-4, f"Failed at sigma={true_sigma}"
 
     def test_deep_otm_returns_nan_or_value(self):
-        # Very small price for deep OTM — solver may or may not converge
+        # Very small price for deep OTM: solver may or may not converge
         # Just verify it doesn't crash
         result = implied_vol(0.0001, S, 200, T, r, 'call')
         assert result is None or (isinstance(result, float) and (np.isnan(result) or result > 0))

@@ -10,7 +10,7 @@ pinned: false
 
 # Volatility Surface Engine
 
-A production-grade derivatives pricing and calibration engine built from first principles — from Black-Scholes to a calibrated Heston stochastic volatility model with Dupire local volatility extraction.
+A production-grade derivatives pricing and calibration engine built from first principles, from Black-Scholes to a calibrated Heston stochastic volatility model with Dupire local volatility extraction.
 
 ---
 

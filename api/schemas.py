@@ -8,7 +8,7 @@ class PriceRequest(BaseModel):
     T: float = Field(..., gt=0, description="Time to expiry (years)")
     r: float = Field(..., description="Continuously compounded risk-free rate")
     sigma: Optional[float] = Field(None, gt=0,
-                                   description="Volatility — required for bs / mc / crr / lsm")
+                                   description="Volatility, required for bs / mc / crr / lsm")
     option_type: Literal["call", "put"] = "call"
     model: Literal["bs", "mc", "mc_fast", "heston", "crr", "lsm"] = "bs"
     # Heston stochastic-vol parameters (required when model='heston')

@@ -102,7 +102,7 @@ class TestGreeks:
 
 class TestImpliedVol:
     def test_round_trip(self):
-        # Price with BS, then invert back — should recover sigma within 1e-4
+        # Price with BS, then invert back: should recover sigma within 1e-4
         sigma = 0.25
         r = client.post("/price", json={
             "S": 100, "K": 105, "T": 0.5, "r": 0.05, "sigma": sigma, "model": "bs"

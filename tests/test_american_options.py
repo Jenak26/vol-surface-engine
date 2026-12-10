@@ -14,7 +14,7 @@ class TestLSMAmerican:
         assert american_put > european_put  # early exercise premium must be positive
 
     def test_american_put_deep_itm_early_exercise_premium_large(self):
-        # Deep ITM put: S=70, K=100 — should be exercised early, large premium
+        # Deep ITM put: S=70, K=100: should be exercised early, large premium
         eu_put  = mc_european(70, K, T, r, sigma, 'put', n_sims=50_000, seed=42)
         am_put  = lsm_american_put(70, K, T, r, sigma, n_sims=50_000, seed=42)
         premium = am_put - eu_put

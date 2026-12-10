@@ -1,5 +1,5 @@
 """
-Monte Carlo path simulation benchmark — NumPy vs Numba parallel JIT.
+Monte Carlo path simulation benchmark, NumPy vs Numba parallel JIT.
 
 Run:
     python -m benchmarks.bench_mc
@@ -20,9 +20,9 @@ def _bench(fn, *args, **kwargs) -> float:
 
 def main():
     print("=" * 68)
-    print("Monte Carlo GBM Path Simulation — NumPy vs Numba")
+    print("Monte Carlo GBM Path Simulation, NumPy vs Numba")
     if not _NUMBA_AVAILABLE:
-        print("  [numba not installed — fast path falls back to numpy]")
+        print("  [numba not installed, fast path falls back to numpy]")
     print("=" * 68)
     print(f"{'n_sims':>10}  {'numpy (ms)':>12}  {'numba (ms)':>12}  {'speedup':>10}")
     print("-" * 68)

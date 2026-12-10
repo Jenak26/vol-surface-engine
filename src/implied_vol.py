@@ -12,7 +12,7 @@ def implied_vol(market_price: float, S: float, K: float, T: float, r: float,
     Returns None if the solver fails to converge (e.g., deep OTM options
     where vega → 0 or market price is below intrinsic value).
     """
-    # Intrinsic value check — no real IV exists below intrinsic
+    # Intrinsic value check: no real IV exists below intrinsic
     if option_type == 'call':
         intrinsic = max(S - K * np.exp(-r * T), 0.0)
     else:
